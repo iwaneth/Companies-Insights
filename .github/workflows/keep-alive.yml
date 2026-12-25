@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wake up Render
-        run: curl -s -o /dev/null -w "Wake HTTP: %{http_code}\n" --max-time 90 "https://companies-insights.onrender.com/dashboard" || true
+        run: curl -s -o /dev/null -w "Wake HTTP %{http_code}\n" --max-time 90 "https://companies-insights.onrender.com/dashboard" || true
 
       - name: Wait for cold start
         run: sleep 240
 
       - name: Query dashboard endpoint
-        run: curl -s -o /dev/null -w "Dashboard HTTP: %{http_code}\n" --max-time 90 --fail "https://companies-insights.onrender.com/dashboard"
+        run: curl -s -o /dev/null -w "Dashboard HTTP %{http_code}\n" --max-time 90 --fail "https://companies-insights.onrender.com/dashboard"
